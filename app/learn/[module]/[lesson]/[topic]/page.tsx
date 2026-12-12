@@ -73,6 +73,12 @@ export default async function TopicPage({ params }: P) {
             </div>
             <h1>{t.title}</h1>
             {prereqs.length > 0 && <BuildsOn reqs={prereqs} compact />}
+            {/* Pip announces the retrieval this app already has: quick checks that join the review deck, then one from earlier */}
+            <kr-guide
+              className="kr-announce"
+              name="pip"
+              say={`Read this one so you can explain it. Answer the quick checks from memory: each one joins your review deck.${recall ? " At the end I'll ask you one from an earlier lesson." : ""}`}
+            />
             <TopicBody id={id} title={t.title} body={t.body} lesson={l.title} />
             {recall && <Recall item={recall} />}
             <TopicFooter id={id} next={nextHref} nextLabel={nextLabel} prev={prevHref} credits={credits} />

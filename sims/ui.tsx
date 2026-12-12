@@ -472,7 +472,11 @@ export function SimPanel({
         <div className="sim-main">
           <MetricTiles specs={def.metrics} metrics={metrics} goals={goals} />
           {View && <View params={params} metrics={metrics} setParam={setParam} compact={compact} />}
-          {explanation && <p className="sim-explain"><Icon name="lightbulb" size={15} /> {explanation}</p>}
+          {explanation && (
+            <kr-guide className="kr-host" name="tok" size={84} mood={goals?.length && goals.every((g) => goalMet(g, metrics)) ? "happy" : "think"}>
+              {explanation}
+            </kr-guide>
+          )}
         </div>
       </div>
       {goals && <GoalList goals={goals} metrics={metrics} />}

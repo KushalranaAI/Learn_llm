@@ -2,11 +2,12 @@
 // Home, in System Learn's pattern: hero with a system picture, resume/review cards, "three ways in", how a topic teaches,
 // then the current module and interview prep.
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Outline } from "@/lib/content";
 import { readyToLearn } from "@/lib/learner";
 import { dueReviews, type Progress, useProgress, weekActivity } from "@/lib/progress";
 import { FAMILY, ROADMAPS, roadmapHref, saveProgress } from "@/app/design/roadmaps.js";
+import type { Place } from "@/app/design/world.js";
 import { BRAND, asset } from "@/lib/brand";
 import HeroPanel from "./HeroPanel";
 import Icon, { type IconName } from "./ui/Icon";
@@ -65,6 +66,30 @@ export default function Dashboard({ outline, interview, practice }: { outline: O
     if (!mounted || !start) return;
     saveProgress("llm", { done: doneCount, total: topics, href: new URL(asset(startHref), window.location.href).href, label: start.t.title });
   }, [mounted, start, doneCount, topics, startHref]);
+  // The world map: one stop per module, lit as its topics are finished. Pip stands on the module to resume.
+  const world = useRef<HTMLElement & { places: Place[] }>(null);
+  const places = useMemo<Place[]>(
+    () =>
+      outline.map((m) => ({
+        id: m.slug,
+        title: m.title,
+        href: asset(`/learn/${m.slug}`),
+        done: m.lessons.reduce((a, l) => a + doneIn(m, l), 0),
+        total: m.lessons.reduce((a, l) => a + l.topics.length, 0),
+      })),
+    [outline, prog],
+  );
+  const here = start?.m.slug;
+  useEffect(() => {
+    const el = world.current;
+    if (!el) return;
+    // Once the element is registered: `places` is a property. `here` is set as an attribute by hand because the
+    // element keeps a field of the same name, which would make React assign the property instead.
+    void import("@/app/design/world.js").then(() => {
+      if (here) el.setAttribute("here", here);
+      el.places = places;
+    });
+  }, [places, here]);
 
   return (
     <div className="page">
@@ -89,6 +114,8 @@ export default function Dashboard({ outline, interview, practice }: { outline: O
         </div>
         <HeroPanel />
       </section>
+
+      <kr-world ref={world} current="llm" resume-href={start ? asset(startHref) : undefined} resume-label={start?.t.title} />
 
       {started && start && (
         <div className="resume-row">

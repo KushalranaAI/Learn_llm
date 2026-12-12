@@ -87,10 +87,9 @@ export default function SimWorkspace({
       <aside className="simws-right">
         {rightTop}
         {explanation && (
-          <div className="simws-guide">
-            <Icon name="lightbulb" size={16} />
-            <p>{explanation}</p>
-          </div>
+          <kr-guide className="kr-host" name="tok" size={84} mood={goals?.length && met === goals.length ? "happy" : "think"}>
+            {explanation}
+          </kr-guide>
         )}
         {goals && goals.length > 0 && (
           <div className="simws-panel">

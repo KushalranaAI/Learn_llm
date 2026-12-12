@@ -60,8 +60,8 @@
 .iv-flip-inner { display: grid; transform-style: preserve-3d; transition: transform 0.6s var(--ease); }
 .iv-flip.flipped .iv-flip-inner { transform: rotateY(180deg); }
 .iv-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; box-shadow: var(--shadow); min-height: 340px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.iv-face.back { transform: rotateY(180deg); background: linear-gradient(180deg, #10b9810a, transparent 40%), var(--panel); }
-.iv-face.front { justify-content: space-between; background: radial-gradient(circle at 85% 0%, #10b98112, transparent 50%), var(--panel); }
+.iv-face.back { transform: rotateY(180deg); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, transparent), transparent 40%), var(--panel); }
+.iv-face.front { justify-content: space-between; background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 50%), var(--panel); }
 .iv-face-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 0.78rem; }
 .iv-face-top .spacer { flex: 1; }
 .iv-q { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; color: var(--text); margin: 0; }
@@ -133,7 +133,7 @@
 .iv-pop dd { margin: 0; color: var(--text-2); }
 
 /* finished deck */
-.iv-done { position: relative; overflow: hidden; text-align: center; padding: 44px 22px; border-radius: 20px; border: 1px solid var(--accent-line); background: radial-gradient(circle at 50% 0%, #10b98122, transparent 60%), var(--panel); }
+.iv-done { position: relative; overflow: hidden; text-align: center; padding: 44px 22px; border-radius: 20px; border: 1px solid var(--accent-line); background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 60%), var(--panel); }
 .iv-done h2 { font-size: 1.6rem; margin: 14px 0 6px; }
 .iv-done .tile { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto; animation: iv-bounce 0.8s var(--ease) both; }
 .iv-done .row { justify-content: center; margin-top: 20px; }

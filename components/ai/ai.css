@@ -11,8 +11,8 @@
 /* ---------- floating launcher ---------- */
 .ai-launch-group { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 8px; }
 .ai-launch-explain { background: var(--panel); box-shadow: var(--shadow); height: 34px; }
-.ai-launcher { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; padding: 0 16px; border-radius: 99px; border: 1px solid #ffffff22; background: linear-gradient(135deg, #10b981, #0ea5a4); color: var(--on-accent); font-weight: 650; font-size: 0.88rem; cursor: pointer; box-shadow: 0 8px 28px #10b98140, 0 2px 8px #0008; transition: transform 0.15s var(--ease), box-shadow 0.2s; }
-.ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 12px 34px #10b98159, 0 2px 8px #0008; }
+.ai-launcher { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; padding: 0 16px; border-radius: 99px; border: 1px solid #ffffff22; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--on-accent); font-weight: 650; font-size: 0.88rem; cursor: pointer; box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 25%, transparent), 0 2px 8px #0008; transition: transform 0.15s var(--ease), box-shadow 0.2s; }
+.ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 35%, transparent), 0 2px 8px #0008; }
 @media (max-width: 720px) { .ai-launcher span { display: none; } .ai-launcher { width: 44px; padding: 0; justify-content: center; } }
 @media print { .ai-launcher, .ai-panel, .ai-selection { display: none !important; } }
 
@@ -57,7 +57,7 @@ body.ai-resizing { cursor: col-resize; user-select: none; }
 .ai-answer .prose { font-size: 0.92rem; }
 .ai-answer .prose > :first-child { margin-top: 0; }
 .ai-answer .prose > :last-child { margin-bottom: 0; }
-.ai-answer .prose pre { overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font-size: 0.82rem; }
+.ai-answer .prose pre { overflow-x: auto; background: var(--code-bg); color: var(--code-text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font-size: 0.82rem; }
 .ai-answer .prose table { display: block; overflow-x: auto; }
 .ai-answer .katex-display { overflow-x: auto; overflow-y: hidden; }
 .ai-msg-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }

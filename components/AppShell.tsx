@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/brand";
 import { dueReviews, useProgress } from "@/lib/progress";
 import AIChip from "./ai/AIChip";
 import AIPanel, { AILauncher } from "./ai/AIPanel";
@@ -22,8 +23,8 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/simulations", label: "Simulations", icon: "activity" },
   { href: "/interview", label: "Interview", icon: "chats" },
 ];
+// Review is the lantern beside the roadmap switcher (it shows how many checks are due).
 const TOOLS: { href: string; label: string; icon: IconName }[] = [
-  { href: "/review", label: "Review", icon: "repeat" },
   { href: "/glossary", label: "Glossary", icon: "book" },
   { href: "/progress", label: "My progress", icon: "chart" },
 ];
@@ -52,9 +53,11 @@ export default function AppShell({ children, topics }: { children: React.ReactNo
   const progress = useProgress();
   const [due, setDue] = useState(0);
   useEffect(() => setDue(dueReviews(progress).length), [progress]);
-  // The Learn in Public family elements (<kr-roadmaps>, <kr-next-roadmap>) are registered after hydration, in the browser only.
+  // The Learn in Public family elements (<kr-roadmaps>, <kr-next-roadmap>) and the Lantern ones (<kr-world>, <kr-guide>,
+  // <kr-lantern>) are registered after hydration, in the browser only.
   useEffect(() => {
     import("@/app/design/roadmaps.js");
+    import("@/app/design/world.js");
   }, []);
 
   useEffect(() => {
@@ -83,14 +86,15 @@ export default function AppShell({ children, topics }: { children: React.ReactNo
           ))}
         </nav>
         <kr-roadmaps current="llm" done={Object.keys(progress.done).length} total={topics} />
+        {/* this app has its own spaced review (/review), so the lantern is only a link with the due count */}
+        <kr-lantern world="llm" href={asset("/review")} due={due} />
         <div className="nav-right">
           <button type="button" className="search-chip" onClick={() => setOpen(true)} aria-label="Search the course">
             <Icon name="search" size={15} /> <span>Search</span> <kbd className="kbd">Ctrl K</kbd>
           </button>
           {TOOLS.map((t) => (
-            <Link key={t.href} href={t.href} className={`icon-btn nav-tool ${path.startsWith(t.href) ? "on" : ""}`} aria-label={t.href === "/review" && due > 0 ? `${t.label}: ${due} due` : t.label} title={t.label}>
+            <Link key={t.href} href={t.href} className={`icon-btn nav-tool ${path.startsWith(t.href) ? "on" : ""}`} aria-label={t.label} title={t.label}>
               <Icon name={t.icon} size={17} />
-              {t.href === "/review" && due > 0 && <span className="nav-badge">{due > 99 ? "99+" : due}</span>}
             </Link>
           ))}
           <AIChip />
