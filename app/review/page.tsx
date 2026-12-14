@@ -124,9 +124,9 @@ export default function ReviewPage() {
           <section className="card">
             <h3>Steps</h3>
             <p className="muted small">Each right answer moves a check one step to the right; a miss sends it back to the start.</p>
-            <div style={{ display: "grid", gridTemplateColumns: `repeat(${INTERVALS.length}, 1fr)`, gap: 6, marginTop: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(${INTERVALS.length}, minmax(0, 1fr))`, gap: 6, marginTop: 14 }}>
               {INTERVALS.map((d, k) => (
-                <div key={d} className="metric" style={{ textAlign: "center" }}>
+                <div key={d} className="metric" style={{ textAlign: "center", paddingInline: 2 }}>
                   <span>{d}d</span>
                   <b>{active.filter((r) => r.box === k).length}</b>
                 </div>

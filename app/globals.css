@@ -171,8 +171,8 @@ a.card:hover, .link-card:hover, a.module-card:hover { border-color: var(--line-2
 .card p { color: var(--text-2); }
 .grid-main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
 .grid-main > .side { display: flex; flex-direction: column; gap: 20px; }
-.cards-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.cards-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.cards-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+.cards-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 @media (max-width: 1100px) { .grid-main { grid-template-columns: minmax(0, 1fr); } }
 .link-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; color: var(--text); }
 .link-card > :not(.icon) { grid-column: 1; }
@@ -217,7 +217,7 @@ a.card:hover, .link-card:hover, a.module-card:hover { border-color: var(--line-2
 .hero-metrics span { flex: 1; display: flex; flex-direction: column; padding: 7px 10px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; }
 .hero-metrics small { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .hero-metrics b { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
-.resume-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 20px; }
+.resume-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 20px; }
 .resume-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%), var(--panel); border: 1px solid var(--accent-line); color: var(--text); transition: transform 0.2s var(--ease), border-color 0.2s; }
 .resume-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .resume-card small { display: block; color: var(--muted); font-size: 0.76rem; }
@@ -431,7 +431,7 @@ a.card:hover, .link-card:hover, a.module-card:hover { border-color: var(--line-2
 .palette-input { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .palette-input input { flex: 1; height: 54px; border: 0; background: transparent; outline: none; font-size: 1rem; box-shadow: none; padding: 0; }
 .palette-results { max-height: 56vh; overflow-y: auto; padding: 8px; }
-.palette-item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 9px 12px; border-radius: 10px; cursor: pointer; align-items: baseline; }
+.palette-item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 9px 12px; border-radius: 10px; cursor: pointer; align-items: baseline; }
 .palette-item.on { background: var(--panel-2); }
 .palette-item .kind { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-strong); font-weight: 650; }
 .palette-item b { font-weight: 500; display: block; }
@@ -711,8 +711,8 @@ kbd { font-family: var(--font-mono), monospace; font-size: 0.74rem; padding: 1px
 .calib-bar { height: 10px; border-radius: 99px; background: var(--panel-3); overflow: hidden; }
 .calib-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 
-/* phones: maps become lists */
-@media (max-width: 760px) {
+/* phones and tablets: maps become lists */
+@media (max-width: 900px) {
   .module-map-wrap, .lesson-map-wrap { display: none; }
   .module-list, .lesson-list { display: grid; gap: 10px; }
   .module-list .mnode, .lesson-list .lnode { position: relative; }
@@ -738,7 +738,7 @@ kbd { font-family: var(--font-mono), monospace; font-size: 0.74rem; padding: 1px
 
 /* code drills: put the lines in order, find the bug */
 .drill { margin: 1.8em 0 0.6em; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--panel); }
-.parsons { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: pl; }
+.parsons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; counter-reset: pl; }
 .parsons li { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--bg-2); }
 .parsons li code { flex: 1; min-width: 0; white-space: pre; overflow-x: auto; font-family: var(--font-mono), monospace; font-size: 0.84rem; color: var(--text); background: none; padding: 0; }
 .parsons li.ok { border-color: var(--good); }
@@ -780,7 +780,7 @@ kbd { font-family: var(--font-mono), monospace; font-size: 0.74rem; padding: 1px
 /* ---- learning-path guide (components/PathGuide.tsx; same block in every app) ---- */
 .pathguide { margin: 48px 0 24px; padding-top: 28px; border-top: 1px solid var(--line); }
 .pathguide h2 { margin: 4px 0 6px; }
-.pathguide-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pathguide-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .pathguide-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .pathguide-card.here { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft, transparent); }
 .pathguide-card p { margin: 0; line-height: 1.5; }
@@ -799,5 +799,77 @@ kbd { font-family: var(--font-mono), monospace; font-size: 0.74rem; padding: 1px
   kr-roadmaps::part(button) { padding: 0; width: 34px; justify-content: center; }
 }
 
-/* phones: when the top bar is still too full, the section links scroll sideways instead of pushing the tools on the right off screen */
-@media (max-width: 640px) { .nav nav { min-width: 0; overflow-x: auto; scrollbar-width: none; } }
+/* ==========================================================================================================
+   Small screens (design/INTEGRATION.md, "Small screens"): phones from 360px and tablets.
+   Everything here sits behind a max-width, so the desktop layout above is untouched.
+   ========================================================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.nav-menu, .nav-links .nav-phone { display: none; }
+.search-chip .kbd, .topic-bar .row > .mono, .steps > header > .mono { white-space: nowrap; flex: none; }
+
+/* touch: tap targets of at least 40px, and fields at 16px so iOS does not zoom the page on focus */
+@media (max-width: 900px) {
+  body { font-size: 15px; }
+  /* a long word (a function name, a formula written as text) breaks instead of widening the page */
+  .content { overflow-wrap: break-word; }
+  .nav { gap: 8px; }
+  .nav-links a { min-width: 40px; min-height: 40px; justify-content: center; }
+  .icon-btn { width: 40px; height: 40px; }
+  .search-chip { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .search-chip .kbd, .search-chip span { display: none; }
+  kr-roadmaps::part(button), kr-lantern::part(button) { min-width: 40px; height: 40px; justify-content: center; }
+  /* height only: a min-width here would let a flex row squeeze a button below its own label */
+  .btn.sm, .chip-btn, .link-btn, .filter, .goal-chip, .bp-step, .builds-on li .chip-btn { min-height: 40px; }
+  .btn.sm { padding-inline: 13px; }
+  .alpha a { width: 40px; height: 40px; }
+  .credit-links a { width: 40px; height: 40px; }
+  .labstep { width: 40px; height: 40px; }
+  .labjoin { width: 6px; }
+  select, input[type="number"], input[type="text"], input[type="password"], input[type="search"], input[type="url"], input[type="email"], input[type="date"], input:not([type]), textarea { font-size: 16px; min-height: 40px; }
+  input[type="range"] { height: 36px; }
+  .switch { width: 44px; height: 26px; }
+  .switch i { width: 20px; height: 20px; }
+  .switch.on i { transform: translateX(18px); }
+  .steps-dots button, .segments a { position: relative; }
+  .steps-dots button::after { content: ""; position: absolute; inset: -16px -3px; }
+  .segments a::after { content: ""; position: absolute; inset: -12px 0; }
+  .switch::after { content: ""; position: absolute; inset: -8px 0; }
+  .toc li a, .next-row { min-height: 40px; align-items: center; }
+  /* a topic: the lesson's contents come after the text, not before it */
+  .toc { order: 0; }
+  .module-list, .lesson-list { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  /* "I know this" sits beside the lesson instead of on top of its last line */
+  .lesson-list .lnode { display: flex; align-items: center; }
+  .lesson-list .lnode-link { flex: 1; min-width: 0; height: auto; }
+  .lesson-list .lnode-skip { position: static; flex: none; margin-right: 10px; min-height: 40px; padding: 0 12px; font-size: 0.78rem; }
+  /* the credit strip stops following the page: its links are full-size tap targets, and the reader gets the height back */
+  .credit { position: static; height: auto; min-height: 48px; flex-wrap: wrap; justify-content: center; row-gap: 0; padding: 4px 14px; }
+  /* room under the page for the floating AI button, so it never covers the last thing on it */
+  .app { padding-bottom: 72px; }
+}
+
+/* phones: the section links move into a menu under the top bar */
+@media (max-width: 720px) {
+  .nav { gap: 4px; padding: 0 10px; }
+  .nav-menu { display: inline-grid; }
+  .nav-tool { display: none; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 2px; padding: 8px 10px 12px; max-height: calc(100dvh - 56px); overflow-y: auto; background: var(--bg-2); border-bottom: 1px solid var(--line-2); box-shadow: var(--shadow-lg); }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-links .nav-phone { display: flex; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 12px; font-size: 1rem; }
+  .nav-links .nav-label { display: inline; }
+  .topic-bar .row a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sim-head { flex-wrap: wrap; }
+  /* put the lines in order: the whole line shows, wrapped, so it can be read without scrolling each one */
+  .parsons li code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .palette-scrim { padding-top: 10px; }
+  .palette-item { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 44px; }
+  .palette-foot { display: none; }
+  .toast { left: 16px; right: 16px; bottom: 16px; }
+}
+@media (max-width: 560px) {
+  .heat { gap: 1px; }
+  /* lesson page: a topic's title gets the full row, its length and checks go under it */
+  .list-rows > .topic-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 12px; }
+  .list-rows > .topic-row > .small { grid-column: 2; grid-row: 2; }
+  .list-rows > .topic-row > :last-child { grid-column: 3; grid-row: 1 / span 2; }
+}

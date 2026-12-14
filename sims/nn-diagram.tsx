@@ -66,7 +66,8 @@ export default function NeuralNetDiagram({
   const x = (l: number) => (L === 1 ? w / 2 : padX + r + (l * (w - 2 * padX - 2 * r)) / (L - 1));
   const y = (l: number, i: number) => {
     const n = layers[l].nodes.length;
-    const gap = Math.min(r * 3, usableH / Math.max(1, n));
+    // narrow screens: neurons are small, so spread them a little or the weight labels on crossing lines land on each other
+    const gap = Math.min(w < 400 ? Math.max(r * 3, 64) : r * 3, usableH / Math.max(1, n));
     return top + usableH / 2 + (i - (n - 1) / 2) * gap;
   };
   const maxW = Math.max(1e-9, ...weights.flat(2).map(Math.abs));

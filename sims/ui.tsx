@@ -296,7 +296,10 @@ export function Scatter({
         {points.map((p, i) => (
           <g key={i}>
             <circle cx={sx(p.x)} cy={sy(p.y)} r={p.r ?? 5} fill={p.color ?? C.accent} />
-            {p.label && <text x={sx(p.x) + 8} y={sy(p.y) + 4} className="axis strong">{p.label}</text>}
+            {/* a label that would run off the right edge is written to the left of its point (11px mono: about 6.7px a character) */}
+            {p.label && (sx(p.x) + 8 + p.label.length * 6.7 > w
+              ? <text x={sx(p.x) - 8} y={sy(p.y) + 4} textAnchor="end" className="axis strong">{p.label}</text>
+              : <text x={sx(p.x) + 8} y={sy(p.y) + 4} className="axis strong">{p.label}</text>)}
           </g>
         ))}
       </svg>

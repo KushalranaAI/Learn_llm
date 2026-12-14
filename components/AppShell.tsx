@@ -50,6 +50,9 @@ function isActive(path: string, href: string) {
 export default function AppShell({ children, topics }: { children: React.ReactNode; topics: number }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  // Phones: the section links live in a menu under the top bar (there is no room for them beside the tools).
+  const [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [path]);
   const progress = useProgress();
   const [due, setDue] = useState(0);
   useEffect(() => setDue(dueReviews(progress).length), [progress]);
@@ -78,10 +81,19 @@ export default function AppShell({ children, topics }: { children: React.ReactNo
         <Link href="/" className="brand" aria-label="LLM Engineering 1 → 100, home">
           <Logo /> <span className="brand-name">LLM 1 → 100</span>
         </Link>
-        <nav className="nav-links" aria-label="Main">
+        <button type="button" className="icon-btn nav-menu" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="nav-links" aria-label="Menu">
+          <Icon name={menu ? "x" : "menu"} size={20} />
+        </button>
+        <nav id="nav-links" className={`nav-links ${menu ? "open" : ""}`} aria-label="Main" onClick={() => setMenu(false)}>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} title={n.label} className={isActive(path, n.href) ? "active" : ""} aria-current={isActive(path, n.href) ? "page" : undefined}>
               <Icon name={n.icon} size={16} /> <span className="nav-label">{n.label}</span>
+            </Link>
+          ))}
+          {/* phones only: the two tools that sit as icons on the right of a wider top bar */}
+          {TOOLS.map((t) => (
+            <Link key={t.href} href={t.href} className={`nav-phone ${path.startsWith(t.href) ? "active" : ""}`}>
+              <Icon name={t.icon} size={16} /> <span className="nav-label">{t.label}</span>
             </Link>
           ))}
         </nav>

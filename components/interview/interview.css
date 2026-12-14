@@ -234,6 +234,7 @@
 }
 
 /* ---------- small screens ---------- */
+@media (max-width: 900px) { .iv-tab { min-height: 40px; } }
 @media (max-width: 760px) {
   .iv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .iv-result { grid-template-columns: 1fr; }
@@ -245,7 +246,7 @@
   .iv-stat { padding: 10px 12px; gap: 10px; }
   .iv-stat .tile { width: 32px; height: 32px; }
   .iv-stat b { font-size: 1.2rem; }
-  .iv-tab { padding: 8px 10px; }
+  .iv-tab { padding: 8px 12px; }
   .iv-tab .lbl { display: none; }
   .iv-tab[aria-selected="true"] .lbl { display: inline; }
   .iv-bar { grid-template-columns: 90px minmax(0, 1fr) 38px; }

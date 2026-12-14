@@ -7,6 +7,7 @@
 .ai-chip.locked { color: var(--warm); border-color: color-mix(in srgb, var(--warm) 40%, transparent); background: color-mix(in srgb, var(--warm) 7%, transparent); }
 .ai-chip.active { border-color: var(--line-2); color: var(--text); }
 @media (max-width: 1180px) { .ai-chip .ai-chip-label { display: none; } .ai-chip { padding: 0 9px; } }
+@media (max-width: 900px) { .ai-chip { width: 40px; height: 40px; padding: 0; justify-content: center; } }
 
 /* ---------- floating launcher ---------- */
 .ai-launch-group { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 8px; }
@@ -77,7 +78,7 @@ body.ai-resizing { cursor: col-resize; user-select: none; }
 .ai-quote-bar span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-quote-bar svg { color: var(--ai); flex: none; }
 .ai-quote-bar .icon-btn { width: 24px; height: 24px; }
-@media (max-width: 720px) { .ai-panel { width: 100vw; } .ai-composer-foot span:first-child { display: none; } }
+@media (max-width: 720px) { .ai-panel { width: 100vw; } .ai-resize { display: none; } .ai-composer-foot span:first-child { display: none; } }
 
 /* ---------- notices, fields, choices (settings) ---------- */
 .ai-notice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--panel); color: var(--text-2); margin-top: 10px; }

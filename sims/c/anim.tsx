@@ -215,6 +215,7 @@ const CSS = `
 .sc-btn.good:hover { background: var(--accent-soft); }
 .sc-btn:disabled { opacity: .45; cursor: default; }
 .sc-ico { font-size: 0.7rem; letter-spacing: -1px; }
+@media (max-width: 900px) { .sc-btn { min-height: 40px; padding: 5px 14px; } }
 .sc-progress { flex: 1 1 60px; min-width: 50px; height: 4px; background: var(--panel-3); border-radius: 99px; overflow: hidden; }
 .sc-progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s var(--ease); }
 .sc-count { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }

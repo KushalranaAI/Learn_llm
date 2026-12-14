@@ -61,7 +61,7 @@ export default function EvalGateView({ params, metrics }: SimViewProps) {
                 {m.regressionPp > 0 && <path d={path(m.regressionPp)} fill="none" stroke="var(--warm)" strokeWidth={2.25} strokeDasharray="6 4" />}
                 <line x1={padL} x2={w - padR} y1={axisY} y2={axisY} stroke={C.grid} />
                 {ticks.map((t) => (
-                  <text key={t} x={sx(t)} y={axisY + 14} textAnchor="middle" className="axis">{t} pp</text>
+                  <text key={t} x={sx(t)} y={axisY + 14} textAnchor={sx(t) < 28 ? "start" : sx(t) > w - 28 ? "end" : "middle"} className="axis">{t} pp</text>
                 ))}
                 <line x1={sx(m.thresholdPp)} x2={sx(m.thresholdPp)} y1={top} y2={H - 6} stroke="var(--text)" strokeWidth={1.5} strokeDasharray="4 3" />
                 <text x={sx(m.thresholdPp)} y={H - 2} textAnchor="middle" className="axis strong">gate {m.thresholdPp} pp</text>

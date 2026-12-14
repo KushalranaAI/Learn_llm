@@ -68,7 +68,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
           <h2 style={{ marginBottom: 8, fontSize: "1.05rem" }}>Topics</h2>
           <div className="list-rows">
             {l.topics.map((t, k) => (
-              <Link key={t.slug} href={`/learn/${base}/${t.slug}`}>
+              <Link key={t.slug} href={`/learn/${base}/${t.slug}`} className="topic-row">
                 <span className="lesson-id" style={{ width: 26, marginRight: 0 }}>{k + 1}</span>
                 <span style={{ flex: 1 }}>{t.title}</span>
                 <span className="muted small">{t.minutes} min{t.checks ? ` · ${t.checks} check${t.checks > 1 ? "s" : ""}` : ""}</span>
